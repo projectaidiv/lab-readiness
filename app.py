@@ -7,8 +7,7 @@ import streamlit as st
 
 import readiness_rules as RR
 from advice_info import AREAS, LEVELS as LEVEL_INFO, YEAR_NOTE
-from config import (AUTHOR_NAME_AR, AUTHOR_NAME_EN, FEATURE_INFO, FEATURE_ORDER, LINKS,
-                    LOW_CONFIDENCE_THRESHOLD, YEARS)
+from config import FEATURE_INFO, FEATURE_ORDER, LOW_CONFIDENCE_THRESHOLD, YEARS
 from model_utils import (load_cohort, load_model_and_meta, model_files_exist, percentile, predict,
                          predict_many, sklearn_mismatch)
 from translations import TEXTS
@@ -22,9 +21,6 @@ t = TEXTS[lang]
 
 page = st.sidebar.radio(t["nav"], ["home", "batch", "about"], format_func=lambda k: t["nav_" + k], key="page")
 st.sidebar.info(t["disclaimer"])
-author = AUTHOR_NAME_AR if lang == "ar" else AUTHOR_NAME_EN
-st.sidebar.caption(f"{t['built_by']}: {author}")
-st.sidebar.markdown(" · ".join(f"[{k}]({v})" for k, v in LINKS.items()))
 
 # ---------------- الشكل (CSS) ----------------
 CSS = """

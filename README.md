@@ -25,7 +25,7 @@ pinned: false
 |---|---|
 | `app.py` | الموقع (Streamlit): صفحة تقييم طالب + صفحة المنسق + عن المشروع |
 | `readiness_rules.py` | **تعريف الجاهزية** (الأوزان والحدود). القسم يعدّل من هنا بس |
-| `config.py` | اسمك وروابطك + حدود الخانات |
+| `config.py` | حدود الخانات وإعدادات الموقع |
 | `advice_info.py` | نصايح التحضير المعملية (مكتوبة يدويًا) |
 | `translations.py` | كل نصوص الموقع عربي/إنجليزي |
 | `model_utils.py` | تحميل الموديل والتنبؤ |
@@ -62,9 +62,8 @@ streamlit run app.py
 3. لو الخلية الأولى قالت "اعمل Restart session": **Runtime ← Restart session** ثم **Run all**.
 4. هينزل `readiness_results.zip`: حط `readiness_model.joblib` و`model_meta.json` في `model/` و`simulated_lab_students.csv` في `data/`.
 
-## ✏️ تعديل التعريف أو الاسم
+## ✏️ تعديل التعريف
 - **أوزان وحدود الجاهزية:** `readiness_rules.py` (بعد التعديل اعمل إعادة تدريب علشان الموديل يتوافق مع التعريف الجديد، والقاعدة نفسها بتشتغل فورًا).
-- **الاسم والروابط:** `config.py`.
 
 ## 🧠 صفحة المنسق: شكل الملف
 أعمدة مطلوبة: `GPA` و`Attendance` (أو `Attendance_Rate`) و`Clinical` (أو `Clinical_Training_Score`). اختياري: `ID` أو `Student_ID`، و`Department` (الموقع بيفلتر طلبة التحاليل تلقائيًا). في الصفحة زرار لتنزيل قالب جاهز. أي عمود اسم بيتتجاهل.
